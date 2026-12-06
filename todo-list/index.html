@@ -1,1 +1,212 @@
-<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>To-do-list</title><script defer="defer" src="./js/chunk-vendors.5fc77a5a.js"></script><script defer="defer" src="./js/app.9f4f540e.js"></script><link href="./css/app.ed60a37a.css" rel="stylesheet"></head><body><noscript><strong>We're sorry but To-do-list doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div></body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="A simple to-do list app that saves tasks in this browser.">
+
+        <title> To-do list app </title>
+
+        <link rel="stylesheet" href="./assets/style.css">
+
+        <script src="./assets/vue.global.prod.js" defer></script>
+        <script src="./assets/script.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1> To-do List </h1>
+        </header>
+
+        <!--
+        `noscript` is shown only when scripting is disabled. Without
+        JavaScript, Vue never mounts and shows `main`, so this is the only
+        visible feedback. When JS is enabled, <noscript> renders nothing.
+        -->
+        <noscript>
+          <p class="empty-state">
+              This app needs JavaScript. Please enable it and reload.
+          </p>
+        </noscript>
+
+        <main id="app" class="app" v-cloak>
+        <!--
+        `v-cloak` prevents the page from loading raw mustaches before
+        compilation. It requires a `[v-cloak] { display: none; }` on the
+        CSS. After `main` finishes compiling, it has no effect.
+        -->
+            <form class="add-form" @submit.prevent="addItem">
+            <!--
+            `@submit.prevent="addItem"` means that, when this form is
+            submitted (the button is clicked or Enter is typed), the page will
+            not reload (`.prevent`) and the function `addItem` will be called.
+            -->
+                <label for="new-task"> Add a task </label>
+                <!--
+                Usual HTML label of a form. Notice that its `for` is the same
+                as the input's `id`.
+                -->
+
+                <div class="add-controls">
+                    <input id="new-task" v-model.trim="newLabel" class="input__lg" type="text" autocomplete="off" required>
+                    <!--
+                    `v-model.trim="newLabel"` means that this input field will
+                    listen to keystrokes, the input text will be trimmed of
+                    leading and trailing spaces, and then a variable called
+                    `newLabel` will receive the trimmed value.
+                    -->
+                    <!--
+                    `type="text"` keeps the usual cellphone keyboard.
+                    -->
+                    <!--
+                    `autocomplete="off"` means that the browser will not show
+                    any suggestions.
+                    -->
+                    <!--
+                    `required` prevents the user from submitting an empty
+                    string and also shows an informative message.
+                    -->
+
+                    <button class="btn btn__primary" type="submit"> Add </button>
+                    <!--Usual HTML submit button of a form -->
+                </div>
+            </form>
+
+            <p v-if="items.length === 0" class="empty-state">
+            <!--
+            `v-if=...` makes the element be added/removed depending on the JS
+            expression that it equals. For example, if items.length === 0, then
+            this paragraph will be added. Otherwise, it will be removed from
+            the rendered html. The next element *must* be its v-else
+            counterpart.
+            -->
+                You have no items yet.
+            </p>
+
+            <ul v-else class="todo-list" role="list">
+            <!--
+            `v-else` element corresponding to the above `v-if=...` element. In
+            this case, this list will be rendered if items.length is non-zero.
+            -->
+                <li v-for="item in items" :key="item.id" class="todo-item">
+                <!--
+                `v-for="item in items"` is a for-loop that loops through the
+                `items` list. In this case, for each item, it will add a <li>.
+                The `:key` is not mandatory, but is good to keep track of the
+                items.
+                -->
+                    <template v-if="editingId === item.id">
+                    <!--
+                    Vue <template> element. It does not create a DOM node. In
+                    this case, it wraps a form (its content) in a v-if
+                    conditional. This form will be rendered if editingId is
+                    item.id (editing state). Compare with its v-else template
+                    counterpart.
+                    -->
+                        <form class="edit-form" @submit.prevent="saveEdit(item)">
+                        <!--
+                        `@submit.prevent="saveEdit(item)" means that the
+                        form's submit event does not perform the browser's
+                        default page reload (`.prevent`) and runs the
+                        saveEdit function.
+                        -->
+                            <label :for="`edit-${item.id}`"> Edit task </label>
+                            <!--
+                            Usual HTML label for an input. Since item.id
+                            depends on the item (which varies), both the
+                            label's `for` and the input's `id` are bound
+                            dynamically (`:for` and `:id`) to the same
+                            `edit-${item.id}` expression, which is what
+                            associates them for accessibility.
+                            -->
+
+                            <div class="add-controls">
+                                <input :id="`edit-${item.id}`" v-focus v-model.trim="editLabel" class="input__lg" type="text" required>
+                                <!--
+                                Usual HTML input element.
+                                `v-focus` is defined in the JS via
+                                `app.directive('focus', ...)`: every time this
+                                edit form appears its `mounted` hook focuses
+                                the input and selects the existing text, so
+                                typing overwrites the old label.
+                                `v-model.trim="editLabel"` means that the
+                                variable `editLabel` will receive the trimmed
+                                data on every keystroke. `required` prevents
+                                the user from submitting an empty form.
+                                -->
+
+                                <button class="btn btn__save" type="submit"> Save </button>
+                                <!--
+                                type="submit": clicking fires the usual form's
+                                @submit handler
+                                -->
+
+                                <button class="btn btn__secondary" type="button" @click="cancelEdit"> Cancel </button>
+                                <!--
+                                type="button" is essential inside a form: it
+                                prevents this button from submitting. On
+                                click, it only runs cancelEdit.
+                                -->
+                            </div>
+                        </form>
+                    </template>
+
+                    <template v-else>
+                    <!--
+                    v-else template counterpart of the v-if template above.
+                    This element will be rendered if the item.id is not
+                    editingId (usual, non-editing state).
+                    -->
+                        <label class="task-label" :class="{ 'is-done': item.done }">
+                        <!--
+                        Usual HTML label element. `class="task-label"` is an
+                        usual static CSS class. `:class=...` is a dynamic Vue directive. It adds 'is-done' to this label's classList
+                        when item.done is true and removes 'is-done' when item.done is false.
+                        -->
+                            <input v-model="item.done" type="checkbox" @change="persistItems">
+                            <!--
+                            Usual HTML checkbox input element.
+                            `v-model="item.done"` means that the variable
+                            `item.done` records whether the box is checked
+                            (true/false). `@change="persistItems"` means that
+                            the function `persistItems` fires at every change
+                            (check and uncheck). The fact that this input is
+                            inside the label in practice enlarges the checkbox
+                            region.
+                            -->
+
+                            <span> {{ item.label }} </span>
+                            <!--
+                            Usual HTML <span> element displaying the item's
+                            label. It is used to style the label using the CSS.
+                            -->
+                        </label>
+
+                        <div class="item-actions">
+                            <button class="btn btn__secondary" :data-edit-btn="item.id" type="button" @click="startEdit(item)"> Edit </button>
+                            <!--
+                            `type="button"` is a defensive information (not a
+                            required one). `@click="startEdit(item)"` means
+                            that, on click, it fires the startEdit function.
+                            -->
+
+                            <button class="btn btn__delete" type="button" @click="deleteItem(item.id)"> Delete </button>
+                            <!--
+                            `type="button"` is a defensive information (not a
+                            required one). `@click="deleteItem(item.id)"`
+                            means that, on click, it fires the deleteItem
+                            function.
+                            -->
+                        </div>
+                    </template>
+                </li>
+            </ul>
+
+            <p class="list-summary" aria-live="polite"> {{ summary }} </p>
+            <!--
+            The mustache `{{ summary }}` is computed by the JS code and its
+            result is printed in the rendered HTML.
+            -->
+        </main>
+    </body>
+</html>
