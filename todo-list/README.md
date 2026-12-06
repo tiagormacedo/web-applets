@@ -10,7 +10,7 @@ A tiny, lightweight to-do list application built with Vue 3. No build tools, no 
 
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Screenshot of the app." width="640">
+  <img src="./screenshot.png" alt="Screenshot of the app." width="640">
 </p>
 
 **Three application files. One vendored framework. Zero build steps.**
@@ -88,11 +88,10 @@ todo-list/
 │   ├── script.js             # Application state, persistence, and Vue instance
 │   ├── style.css             # Layout, responsive styling, and visual presentation
 │   └── vue.global.prod.js    # Vendored Vue 3.5.18 production runtime
-├── docs/
-│   └── screenshot.png        # Application screenshot
 ├── .gitignore
 ├── index.html                # Main HTML document and Vue template
-└── README.md                 # Project documentation
+├── README.md                 # Project documentation
+└── screenshot.png        # Application screenshot
 ```
 
 
