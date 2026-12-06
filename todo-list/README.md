@@ -17,7 +17,7 @@ A tiny, lightweight to-do list application built with Vue 3. No build tools, no 
 
 This project demonstrates how to build a complete, functional Vue application using nothing more than standard web technologies and a locally bundled Vue runtime. The tasks are stored locally in the browser and never need to leave the device.
 
-🌐 **Live demo:** ...
+🌐 **Live demo:** https://tiagormacedo.github.io/web-applets/todo-list/
 
 
 ## ✨ Features
@@ -48,13 +48,13 @@ No Node.js, npm, Vue CLI, or other development tooling is required. (Node.js is 
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/todo-list-pure.git
+git clone https://github.com/tiagormacedo/web-applets/todo-list.git
 ```
 
-Navigate to the project directory:
+Navigate to this project's directory:
 
 ```bash
-cd todo-list-pure
+cd web-applets/todo-list/
 ```
 
 ### Run the application
@@ -75,7 +75,7 @@ http://localhost:8000
 ```
 
 > [!TIP]
-> You can also open `index.html` directly in your browser. However, serving the application over HTTP is recommended because browser behavior and storage policies can vary when using `file://` URLs.
+> Alternatively, you can open `index.html` directly in your browser. However, serving the application over HTTP is recommended because browser behavior and storage policies can vary when using `file://` URLs.
 
 
 ## 📁 Project structure
@@ -103,7 +103,7 @@ todo-list/
 | HTML5 | Application structure and Vue template |
 | CSS3 | Styling, layout, and responsiveness |
 | JavaScript | Application logic and state management |
-| [Vue 3.5.18](https://github.com/vuejs/core/releases/tag/v3.5.18) | Reactive user interface |
+| [Vue 3](https://github.com/vuejs/core/releases/tag/v3.5.18) | Reactive user interface |
 | [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) | Persistent browser-side task storage |
 
 Vue is included as a production-ready, globally accessible runtime. The application uses Vue directly in the browser without a compilation or bundling stage.
