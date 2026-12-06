@@ -10,7 +10,7 @@ A tiny, lightweight to-do list application built with Vue 3. No build tools, no 
 
 
 <p align="center">
-  <img src="./screenshot.png" alt="Screenshot of the app." width="640">
+  <img src="./screenshot.png" alt="Screenshot of the app." width="480">
 </p>
 
 **Three application files. One vendored framework. Zero build steps.**
