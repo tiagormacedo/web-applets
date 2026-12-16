@@ -3,7 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="A simple to-do list app that saves tasks in this browser.">
+        <meta name="theme-color" content="#4f46e5">
+        <meta name="description" content="A simple to-do list app that saves tasks in your device.">
 
         <title> To-do list app </title>
 
@@ -11,6 +12,13 @@
 
         <script src="./assets/vue.global.prod.js" defer></script>
         <script src="./assets/script.js" defer></script>
+
+        <!-- PWA stuff -->
+        <link rel="manifest" href="manifest.webmanifest">
+        <link rel="icon" href="icons/icon-192.png">
+        <link rel="apple-touch-icon" href="icons/icon-192.png">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
     </head>
 
     <body>
@@ -209,4 +217,14 @@
             -->
         </main>
     </body>
+
+    <!-- PWA script: when the page loads, check for the service worrker JS. -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .catch((err) => console.warn('Offline mode unavailable:', err));
+        });
+      }
+    </script>
 </html>
